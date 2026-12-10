@@ -46,14 +46,14 @@ app.include_router(search.router, prefix="/api/v1")
 _frontend_dist = _find_frontend_dist()
 if _frontend_dist is not None:
     app.mount("/assets", StaticFiles(directory=_frontend_dist / "assets"), name="assets")
+    _frontend_index = _frontend_dist / "index.html"
 
     @app.get("/{path:path}", include_in_schema=False)
     async def _spa_fallback(path: str) -> FileResponse:
         if path.startswith("api/"):
             raise HTTPException(status_code=404, detail="Not found")
-        index = _frontend_dist / "index.html"  # type: ignore[operator]
-        if index.exists():
-            return FileResponse(index)
+        if _frontend_index.exists():
+            return FileResponse(_frontend_index)
         raise HTTPException(status_code=404, detail="Not found")
 
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import AsyncIterator
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
@@ -83,7 +84,7 @@ async def get_search_events(job_id: str) -> EventSourceResponse:
     if job is None:
         raise HTTPException(status_code=404, detail="Job not found")
 
-    async def event_generator():  # type: ignore[no-untyped-def]
+    async def event_generator() -> AsyncIterator[dict[str, str]]:
         async for event in job_manager.subscribe_events(job_id):
             yield {
                 "event": event["event"],

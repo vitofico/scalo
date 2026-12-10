@@ -7,10 +7,10 @@ import math
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from datetime import date, timedelta
+from typing import Protocol
 
-from .api_client import RyanairAPIClient
 from .itinerary import ItineraryBuilder
-from .models import Itinerary
+from .models import Flight, Itinerary
 
 logger = logging.getLogger(__name__)
 
@@ -26,12 +26,18 @@ class SearchProgress:
 ProgressCallback = Callable[[SearchProgress], None]
 
 
+class FlightClient(Protocol):
+    def get_flights(
+        self, origin: str, destination: str, date_from: date, date_to: date
+    ) -> list[Flight]: ...
+
+
 class FlightSearcher:
     """Orchestrates the flight search process."""
 
     def __init__(
         self,
-        client: RyanairAPIClient,
+        client: FlightClient,
         builder: ItineraryBuilder,
     ) -> None:
         self.client = client

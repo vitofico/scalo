@@ -152,6 +152,7 @@ class TestGetFlights:
             if "/timtbl/" in url:
                 assert url.endswith("/schedules/BGY/SVQ/years/2026/months/11")
                 return timetable
+            assert params is not None
             window = params["outboundDepartureTimeFrom"]
             assert params["outboundDepartureTimeTo"] == window
             assert params["outboundDepartureDateFrom"] == params["outboundDepartureDateTo"]
