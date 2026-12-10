@@ -243,7 +243,7 @@ uv sync --group dev
 uv run pytest          # 80% coverage floor
 uv run ruff check .    # lint
 uv run ruff format .   # format
-uv run mypy            # strict type check
+uv run ty check        # type check Python source and tests
 ```
 
 Or use the Makefile. Run `make` on its own to list every target.
@@ -254,7 +254,7 @@ Or use the Makefile. Run `make` on its own to list every target.
 | `test` | pytest with an 80% coverage floor |
 | `lint` | `ruff check .` and `ruff format --check .` |
 | `format` | reformat in place |
-| `typecheck` | strict mypy |
+| `typecheck` | type check Python source and tests with ty |
 | `check` | lint, typecheck and test, the same set CI runs |
 | `run` | serve the web UI on http://127.0.0.1:8000 |
 | `docker-build` | build the image without starting it |

@@ -18,8 +18,8 @@ lint: ## Lint and verify formatting
 format: ## Reformat the code in place
 	uv run ruff format .
 
-typecheck: ## Type check in strict mode
-	uv run mypy
+typecheck: ## Type check Python source and tests
+	uv run ty check
 
 check: lint typecheck test ## Run every gate CI runs
 

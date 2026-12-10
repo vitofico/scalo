@@ -39,7 +39,7 @@ All four must pass before a PR is merged. CI runs the same set.
 uv run pytest              # tests, with an 80% coverage floor
 uv run ruff check .        # lint
 uv run ruff format --check .
-uv run mypy                # strict mode, no untyped defs
+uv run ty check            # type check Python source and tests
 ```
 
 `uv run ruff format .` fixes formatting in place.

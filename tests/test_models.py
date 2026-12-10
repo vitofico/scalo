@@ -40,8 +40,12 @@ class TestItinerary:
         assert d["connection_minutes"] == 120
         assert d["total_price"] == "79.98"
         assert d["total_duration_minutes"] == 420
-        assert d["first_leg"]["origin"] == "CRV"
-        assert d["second_leg"]["destination"] == "SVQ"
+        first_leg = d["first_leg"]
+        second_leg = d["second_leg"]
+        assert isinstance(first_leg, dict)
+        assert isinstance(second_leg, dict)
+        assert first_leg["origin"] == "CRV"
+        assert second_leg["destination"] == "SVQ"
 
     def test_sort_key_by_price(self, sample_flight_a, sample_flight_b):
         cheap = Itinerary(
